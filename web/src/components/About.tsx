@@ -42,7 +42,7 @@ export default function About() {
                 "Bosch CDR System Technician",
                 "Certified Crash Data Professional",
                 "Heavy Equipment Damage Appraiser",
-                "Licensed Georgia Adjuster"
+                "E&O and General Liability Insured"
               ].map((cert, i) => (
                 <div key={i} className="relative group bg-white border border-slate-200 p-6 sm:p-8 flex flex-col gap-4 shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 overflow-hidden">
                   {/* Decorative background pattern representing guilloche / certificate lines */}
