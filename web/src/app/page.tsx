@@ -3,6 +3,7 @@ import Partners from "@/components/Partners";
 import Link from "next/link";
 import NeuralGlow from "@/components/neural-glow";
 import DataCore from "@/components/DataCore";
+import HyperlinksWidget from "@/components/HyperlinksWidget";
 
 export default function Home() {
   return (
@@ -44,6 +45,12 @@ export default function Home() {
       <div id="partners">
         <Partners />
       </div>
+
+      <section className="py-24 px-6 md:px-12 bg-slate-50">
+        <div className="max-w-3xl mx-auto">
+          <HyperlinksWidget />
+        </div>
+      </section>
     </>
   );
 }
