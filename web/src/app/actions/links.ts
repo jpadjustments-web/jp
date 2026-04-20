@@ -11,10 +11,30 @@ export type LinkItem = {
 
 // Vercel serverless functions handle top-level clients well
 const client = createClient({
-  url: process.env.REDIS_URL
+  url: process.env.REDIS_URL,
+  socket: {
+    connectTimeout: 3000, 
+    reconnectStrategy: (retries) => {
+      // If we can't connect after 3 tries, give up so the page can actually render the fallback instead of hanging forever
+      if (retries > 3) return new Error('Redis connection timeout'); 
+      return Math.min(retries * 100, 1000); 
+    }
+  }
 });
 
-client.on('error', (err) => console.error('Redis Client Error', err));
+let lastErrorTime = 0;
+client.on('error', (err: any) => {
+  // Suppress terminal spam for expected DNS/offline scenarios
+  if (err?.code === 'ENOTFOUND' || err?.code === 'ECONNREFUSED' || err?.message?.includes('ENOTFOUND')) {
+    const now = Date.now();
+    if (now - lastErrorTime > 10000) { // Only log once every 10 seconds
+      console.warn('⚠️ Redis is currently unreachable (Wi-Fi drop or VPN blocker). Site is running in safe fallback mode.');
+      lastErrorTime = now;
+    }
+  } else {
+    console.error('Redis Client Error', err);
+  }
+});
 
 async function getRedisClient() {
   if (!client.isOpen) {
