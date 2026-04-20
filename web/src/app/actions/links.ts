@@ -9,9 +9,12 @@ export type LinkItem = {
   url: string;
 };
 
+// Strip accidental quotes from Vercel environment variables
+const redisUrl = process.env.REDIS_URL?.replace(/^"|"$/g, '');
+
 // Vercel serverless functions handle top-level clients well
 const client = createClient({
-  url: process.env.REDIS_URL,
+  url: redisUrl,
   socket: {
     connectTimeout: 3000, 
     reconnectStrategy: (retries) => {
