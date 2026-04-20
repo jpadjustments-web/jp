@@ -1,6 +1,7 @@
 import { getLinks, addLink, deleteLink } from '@/app/actions/links';
 import { Trash2, Link as LinkIcon, Plus } from 'lucide-react';
 import Link from 'next/link';
+import SubmitButton from '@/components/SubmitButton';
 
 export const metadata = {
   title: 'Admin - Manage Hyperlinks',
@@ -52,12 +53,7 @@ export default async function AdminLinksPage() {
             />
           </div>
           
-          <button 
-            type="submit" 
-            className="bg-ocean text-white font-bold flex items-center justify-center p-3 rounded-xl hover:bg-ocean/90 hover:shadow-lg transition-all md:col-span-2 h-[50px]"
-          >
-            Save
-          </button>
+          <SubmitButton />
         </form>
       </div>
 
